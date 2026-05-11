@@ -542,10 +542,21 @@ dialog::backdrop { background: rgba(0,0,0,0.6); }
     localStorage.removeItem('onlyYouSession');
   }
 
+  function readStoredArray(key) {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    } catch(e) {}
+    localStorage.removeItem(key);
+    return [];
+  }
+
   // --- Likes & Matches ---
   function getLikes(user, type = 'likes') {
     const key = `${type}_${user}`;
-    return JSON.parse(localStorage.getItem(key) || '[]');
+    return readStoredArray(key);
   }
   
   function addLike(user, imageUrl, type = 'likes') {
@@ -558,7 +569,7 @@ dialog::backdrop { background: rgba(0,0,0,0.6); }
       // Check for mutual like (match)
       if (type === 'likes') {
         const theirLikes = getLikes(state.other, 'likes');
-        const myImages = JSON.parse(localStorage.getItem(`localImages_${state.me}`) || '[]');
+        const myImages = readStoredArray(`localImages_${state.me}`);
         
         // Check if they liked any of my images and I just liked theirs
         const hasMatch = theirLikes.some(likedImg => {
@@ -798,13 +809,13 @@ dialog::backdrop { background: rgba(0,0,0,0.6); }
       reader.onload = () => resolve(reader.result);
       reader.readAsDataURL(file);
     });
-    const arr = JSON.parse(localStorage.getItem(localKey(user)) || '[]');
+    const arr = readStoredArray(localKey(user));
     arr.push(res);
     localStorage.setItem(localKey(user), JSON.stringify(arr));
     return true;
   }
   function listLocalImages(user){
-    const arr = JSON.parse(localStorage.getItem(localKey(user)) || '[]');
+    const arr = readStoredArray(localKey(user));
     return arr;
   }
 
