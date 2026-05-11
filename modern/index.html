@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Only You · Modern</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="shell">
+    <section id="login-screen" class="screen visible">
+      <header class="panel login-panel">
+        <p class="eyebrow">Only You · Legacy Modernization</p>
+        <h1>Only You · Modern</h1>
+        <p class="sub">Same pair-only matching flow with better dashboarding, gesture hints, and session analytics.</p>
+        <form id="login-form" class="form-grid" autocomplete="off">
+          <label>
+            Username
+            <input id="username" name="username" placeholder="hardik or ananya" required />
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn primary" type="submit">Sign in</button>
+        </form>
+        <p class="hint">Hint: open Chrome devtools only if you need debug details. All user data stays in browser storage unless GitHub token is configured.</p>
+      </header>
+    </section>
+
+    <section id="main-screen" class="screen">
+      <header class="main-top">
+        <div>
+          <p class="eyebrow">Only You · Modern</p>
+          <h2>Welcome back, <span id="current-user"></span></h2>
+        </div>
+        <button id="open-settings" class="btn icon-btn" type="button" aria-label="Open GitHub settings">Settings</button>
+      </header>
+
+      <section class="metrics panel">
+        <article class="metric">
+          <p class="metric-label">Deck Progress</p>
+          <p class="metric-value" id="deck-progress">0 / 0</p>
+          <p class="metric-sub" id="deck-state">No deck loaded yet</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Seen</p>
+          <p class="metric-value" id="seen-count">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Likes</p>
+          <p class="metric-value" id="like-count">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Super Likes</p>
+          <p class="metric-value" id="superlike-count">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Uploads</p>
+          <p class="metric-value" id="upload-count">0</p>
+        </article>
+      </section>
+
+      <section class="content">
+        <article class="panel feed-panel">
+          <p class="feed-meta">
+            Viewing photos shared by <strong id="other-username"></strong>
+          </p>
+          <div id="card" class="card" role="button" tabindex="0" aria-label="Photo card">
+            <img id="card-img" alt="Current photo candidate" />
+            <aside class="card-foot">
+              <span id="card-counter" class="card-counter"></span>
+            </aside>
+          </div>
+          <p id="empty-feed" class="empty">No photos available yet. Upload one to start.</p>
+
+          <div class="actions">
+            <button id="next-btn" class="btn secondary" type="button" aria-label="Skip current image">Skip</button>
+            <button id="like-btn" class="btn primary" type="button" aria-label="Like current image">Like</button>
+            <button id="super-like-btn" class="btn super" type="button" aria-label="Super like current image">Super</button>
+          </div>
+          <p class="small muted">Swipe right = like, swipe up = super like, <span class="kbd">→</span> like, <span class="kbd">↑</span> super, <span class="kbd">↓</span> next.</p>
+        </article>
+
+        <section class="panel actions-panel">
+          <h3>Quick Actions</h3>
+          <div class="row">
+            <button id="export-session" class="btn secondary" type="button">Export session</button>
+            <button id="clear-log" class="btn secondary" type="button">Clear activity log</button>
+          </div>
+          <label class="upload">
+            <input id="file-input" type="file" multiple accept="image/*" />
+            <button id="upload-btn" class="btn success" type="button">Upload selected photos</button>
+          </label>
+          <p id="upload-status" class="status" aria-live="polite"></p>
+
+          <div class="activity">
+            <h4>Recent Actions</h4>
+            <ul id="action-log" class="activity-list"></ul>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel notice">
+        <h3>Notes to partner</h3>
+        <label>
+          <span class="sr-only">Shared note for your partner</span>
+          <textarea id="note-input" rows="3" placeholder="Drop a quick note or reaction. Saved locally and synced if GitHub token is set."></textarea>
+        </label>
+        <div class="row">
+          <button id="save-note-btn" class="btn secondary" type="button">Save Note</button>
+          <button id="load-note-btn" class="btn secondary" type="button">Reload Note</button>
+        </div>
+        <p id="note-status" class="status" aria-live="polite"></p>
+        <p class="small muted">Notes improve continuity across asynchronous viewing and keep sessions meaningful after uploads.</p>
+      </section>
+
+      <button id="logout" class="btn icon-btn logout" type="button">Log out</button>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog">
+    <form id="settings-form" method="dialog" class="settings-form">
+      <h3>GitHub Settings</h3>
+      <label>Owner<input id="gh-owner" required /></label>
+      <label>Repo<input id="gh-repo" required /></label>
+      <label>Branch<input id="gh-branch" value="main" /></label>
+      <label>
+        Fine-grained Token
+        <input id="gh-token" type="password" placeholder="Contents read/write on this repo" />
+      </label>
+      <p class="small muted">Configured token is stored in localStorage only for this browser/device.</p>
+      <div class="row">
+        <button class="btn primary" type="submit">Save</button>
+        <button class="btn secondary" type="button" id="close-settings">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
